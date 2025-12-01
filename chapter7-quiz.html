@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 7 Review Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(to bottom right, #1e3a8a, #581c87, #312e81);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 0.25rem;
+            background: linear-gradient(to right, #fbbf24, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            text-align: center;
+            color: #bfdbfe;
+            font-size: 0.875rem;
+        }
+
+        .student-info-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+
+        .student-info-card {
+            background: linear-gradient(to bottom right, #1e3a8a, #581c87);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .student-info-card h2 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #fbbf24, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+
+        .student-info-card p {
+            text-align: center;
+            color: #bfdbfe;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #bfdbfe;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #fbbf24;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .start-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(to right, #fbbf24, #f97316);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1.125rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .start-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .start-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .tabs {
+            display: flex;
+            overflow-x: auto;
+            background: rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .tab {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            font-weight: bold;
+            white-space: nowrap;
+            border: none;
+            background: none;
+            color: #bfdbfe;
+            cursor: pointer;
+            border-bottom: 4px solid transparent;
+            transition: all 0.3s;
+            font-size: 0.875rem;
+        }
+
+        .tab:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tab.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .tab-badge {
+            margin-left: 0.25rem;
+            font-size: 0.75rem;
+            background: rgba(34, 197, 94, 0.3);
+            padding: 0.125rem 0.5rem;
+            border-radius: 9999px;
+        }
+
+        .content {
+            padding: 1.5rem;
+        }
+
+        .container {
+            max-width: 56rem;
+            margin: 0 auto;
+        }
+
+        .student-info-banner {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .student-info-text {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .student-info-text p {
+            color: #bfdbfe;
+            font-size: 0.875rem;
+        }
+
+        .student-info-text strong {
+            color: #fbbf24;
+        }
+
+        .submit-btn {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(to right, #22c55e, #16a34a);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-size: 0.875rem;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .trial-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .trial-icon {
+            font-size: 3rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .trial-header h2 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.25rem;
+        }
+
+        .trial-header p {
+            color: #bfdbfe;
+            font-size: 0.875rem;
+        }
+
+        .questions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .question-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+        }
+
+        .question-text {
+            font-size: 1.125rem;
+            font-weight: bold;
+            flex: 1;
+        }
+
+        .question-statement {
+            font-size: 1rem;
+            font-weight: 500;
+            font-style: italic;
+            flex: 1;
+        }
+
+        .check-mark {
+            font-size: 1.25rem;
+            margin-left: 0.75rem;
+        }
+
+        .correct {
+            color: #4ade80;
+        }
+
+        .incorrect {
+            color: #f87171;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+
+        .option-btn {
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-align: left;
+            font-size: 0.875rem;
+            border: none;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+
+        .option-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .option-btn.selected-correct {
+            background: #22c55e;
+            color: white;
+        }
+
+        .option-btn.selected-incorrect {
+            background: #ef4444;
+            color: white;
+        }
+
+        .fact-opinion-btns {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .fact-btn, .opinion-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            color: white;
+        }
+
+        .fact-btn {
+            background: #3b82f6;
+        }
+
+        .fact-btn:hover {
+            background: #2563eb;
+        }
+
+        .opinion-btn {
+            background: #a855f7;
+        }
+
+        .opinion-btn:hover {
+            background: #9333ea;
+        }
+
+        .explanation {
+            margin-top: 0.5rem;
+            color: #bfdbfe;
+            font-style: italic;
+            font-size: 0.875rem;
+        }
+
+        .page-reference {
+            margin-top: 0.75rem;
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid #22c55e;
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+        }
+
+        .page-reference p {
+            color: #86efac;
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        .score-card {
+            margin-top: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .score-card h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #fbbf24;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .score-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+
+        .score-item {
+            text-align: center;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0.5rem;
+        }
+
+        .score-item-icon {
+            font-size: 1.5rem;
+        }
+
+        .score-item p {
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            color: #bfdbfe;
+        }
+
+        .score-item-value {
+            font-weight: bold;
+        }
+
+        .total-score {
+            text-align: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .total-score p {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .total-score span {
+            color: #fbbf24;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .success-message {
+            background: rgba(34, 197, 94, 0.2);
+            border: 2px solid #22c55e;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .success-message h3 {
+            color: #4ade80;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .success-message p {
+            color: #bfdbfe;
+        }
+
+        @media (max-width: 640px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+        const trials = [
+            {
+                id: 0,
+                name: 'Vocabulary',
+                icon: '📜',
+                color: '#9370DB',
+                description: 'Match vocabulary words from Chapter 7',
+                questions: [
+                    { id: 1, word: 'Oracle', options: ['A type of monster', 'A source of prophecy/wisdom', 'A magical weapon', 'A camp counselor'], correct: 'A source of prophecy/wisdom' },
+                    { id: 2, word: 'Demigod', options: ['A full god', 'Half-human, half-god', 'A type of monster', 'A mortal human'], correct: 'Half-human, half-god' },
+                    { id: 3, word: 'Naiad', options: ['A tree spirit', 'A water nymph', 'A fire spirit', 'A wind spirit'], correct: 'A water nymph' },
+                    { id: 4, word: 'Undetermined', options: ['Not yet claimed by a god parent', 'Very powerful', 'Without a cabin', 'New to camp'], correct: 'Not yet claimed by a god parent' },
+                    { id: 5, word: 'Burnt offerings', options: ['Ruined food', 'Food sacrificed to the gods', 'Campfire snacks', 'Punishments'], correct: 'Food sacrificed to the gods' },
+                    { id: 6, word: 'Year-rounder', options: ['Someone who runs track', 'A camper who stays all year', 'A summer camper only', 'A type of monster'], correct: 'A camper who stays all year' },
+                    { id: 7, word: 'Quest', options: ['A question to answer', 'A heroic mission', 'A camp game', 'A punishment'], correct: 'A heroic mission' },
+                    { id: 8, word: 'Prophecy', options: ['A lie', 'A prediction of the future', 'A type of weapon', 'A camp rule'], correct: 'A prediction of the future' }
+                ]
+            },
+            {
+                id: 1,
+                name: 'Character Quest',
+                icon: '👥',
+                color: '#FF6347',
+                description: 'Identify characters and their details',
+                questions: [
+                    { id: 1, question: "Who is Annabeth's godly parent?", options: ['Poseidon', 'Athena', 'Aphrodite', 'Demeter'], correct: 'Athena' },
+                    { id: 2, question: "What does Annabeth's human father teach?", options: ['Latin', 'Greek', 'American history', 'Mathematics'], correct: 'American history' },
+                    { id: 3, question: "Who is Luke's godly parent?", options: ['Zeus', 'Ares', 'Hermes', 'Apollo'], correct: 'Hermes' },
+                    { id: 4, question: 'Who warns Percy not to encourage the Naiads?', options: ['Luke', 'Chiron', 'Annabeth', 'Grover'], correct: 'Annabeth' },
+                    { id: 5, question: 'What does Mr. D incorrectly call Percy?', options: ['Perry Johnson', 'Peter Johnson', 'Percy Jones', 'Patrick Jackson'], correct: 'Peter Johnson' },
+                    { id: 6, question: "Which cabin's kids have sharp noses and mischievous smiles?", options: ['Athena', 'Ares', 'Hermes', 'Apollo'], correct: 'Hermes' },
+                    { id: 7, question: 'Who stole toiletries for Percy from the camp store?', options: ['Grover', 'Annabeth', 'Luke', 'Clarisse'], correct: 'Luke' },
+                    { id: 8, question: "Which cabin led the sing-along at the campfire?", options: ['Athena', 'Hermes', 'Apollo', 'Ares'], correct: 'Apollo' }
+                ]
+            },
+            {
+                id: 2,
+                name: 'Fact or Myth',
+                icon: '🎯',
+                color: '#32CD32',
+                description: 'Determine if statements are Facts or Opinions',
+                questions: [
+                    { id: 1, statement: 'Annabeth has been at camp since she was seven years old.', correct: 'Fact', explanation: 'This is directly stated by Annabeth on page 97' },
+                    { id: 2, statement: 'The gods should behave better toward their children.', correct: 'Opinion', explanation: "This is Percy's personal judgment about the gods" },
+                    { id: 3, statement: 'Naiads are terrible flirts.', correct: 'Opinion', explanation: "This is Annabeth's opinion, not a proven fact" },
+                    { id: 4, statement: 'Camp Half-Blood is the only safe place for demigods.', correct: 'Opinion', explanation: "This is Annabeth's belief, though monsters can still enter" },
+                    { id: 5, statement: 'Luke met his father Hermes once.', correct: 'Fact', explanation: 'Luke confirms this when Percy asks him' },
+                    { id: 6, statement: 'The burnt offering smoke smells disgusting.', correct: 'Opinion', explanation: 'Percy actually describes it as smelling wonderful' },
+                    { id: 7, statement: 'Olympus can be accessed via the Empire State Building.', correct: 'Fact', explanation: 'Annabeth states you take a special elevator to the 600th floor' },
+                    { id: 8, statement: 'Percy felt at home at Camp Half-Blood by the end of his first day.', correct: 'Fact', explanation: 'The text states "I felt that I was home" on page 106' }
+                ]
+            },
+            {
+                id: 3,
+                name: 'Comprehension',
+                icon: '🧠',
+                color: '#FF8C00',
+                description: 'Answer comprehension questions',
+                questions: [
+                    { id: 1, question: 'What did Percy realize he did in the bathroom incident?', options: ['Broke a mirror', 'Made water shoot from fixtures', 'Flooded the cabin', 'Clogged the toilets'], correct: 'Made water shoot from fixtures', page: 'Page 93' },
+                    { id: 2, question: 'How do campers get drinks at dinner?', options: ['Serve themselves', 'Speak to their glass', 'Ask the nymphs', 'Use a magic pitcher'], correct: 'Speak to their glass', page: 'Page 104' },
+                    { id: 3, question: 'What color drink did Percy request?', options: ['Red Cola', 'Green Sprite', 'Blue Cherry Coke', 'Orange Fanta'], correct: 'Blue Cherry Coke', page: 'Page 104' },
+                    { id: 4, question: 'Why do campers throw food into the fire?', options: ['To dispose of leftovers', 'As burnt offerings to the gods', 'To keep the fire burning', 'As a camp tradition'], correct: 'As burnt offerings to the gods', page: 'Page 104' },
+                    { id: 5, question: 'What is Cabin 11 like at mealtimes?', options: ['Nearly empty', 'Way overcrowded', 'Perfectly sized', 'The biggest cabin'], correct: 'Way overcrowded', page: 'Page 103' },
+                    { id: 6, question: 'What did Luke give Percy besides a sleeping bag?', options: ['A sword', 'Toiletries', 'Money', 'Food'], correct: 'Toiletries', page: 'Page 100' },
+                    { id: 7, question: "What was wrong with Luke's trip to the Garden of the Hesperides?", options: ['He got lost', 'It went sour/failed', 'He was late', 'He forgot supplies'], correct: 'It went sour/failed', page: 'Page 102' },
+                    { id: 8, question: 'What does Percy fall asleep holding?', options: ['His sword', "The Minotaur's horn", 'A photo of his mom', 'His sleeping bag'], correct: "The Minotaur's horn", page: 'Page 106' }
+                ]
+            },
+            {
+                id: 4,
+                name: 'Camp Details',
+                icon: '📍',
+                color: '#4682B4',
+                description: 'Remember specific details about Camp Half-Blood',
+                questions: [
+                    { id: 1, question: 'What were kids doing at the metal shop?', options: ['Making armor', 'Forging their own swords', 'Building shields', 'Crafting jewelry'], correct: 'Forging their own swords' },
+                    { id: 2, question: 'What does the climbing wall spray?', options: ['Water', 'Lava', 'Fire', 'Acid'], correct: 'Lava' },
+                    { id: 3, question: 'What were the Naiads wearing?', options: ['Greek robes', 'Camp T-shirts', 'Blue jeans and green T-shirts', 'Swimsuits'], correct: 'Blue jeans and green T-shirts' },
+                    { id: 4, question: 'How many beads does Annabeth have on her necklace?', options: ['Three', 'Four', 'Five', 'Seven'], correct: 'Five' },
+                    { id: 5, question: 'What else is on Annabeth\'s necklace besides beads?', options: ['A charm', 'A gold ring', 'A key', 'A pendant'], correct: 'A gold ring' },
+                    { id: 6, question: 'Which cabin holds the capture the flag laurels?', options: ['Cabin 6 (Athena)', 'Cabin 5 (Ares)', 'Cabin 11 (Hermes)', 'Cabin 7 (Apollo)'], correct: 'Cabin 5 (Ares)' },
+                    { id: 7, question: 'What floor of the Empire State Building leads to Olympus?', options: ['100th floor', '102nd floor', '500th floor', '600th floor'], correct: '600th floor' },
+                    { id: 8, question: 'What did the burnt offering smoke smell like?', options: ['Burning food', 'Nothing at all', 'Hot chocolate, brownies, and good things', 'Incense'], correct: 'Hot chocolate, brownies, and good things' }
+                ]
+            }
+        ];
+
+        let activeTab = 0;
+        let selectedAnswers = {};
+        let studentInfo = {
+            name: '',
+            class: ''
+        };
+        let showStudentForm = true;
+        let submitted = false;
+
+        // Configuration for response collection
+        const FORM_SUBMIT_URL = ''; // Add your Google Form or server endpoint URL here
+
+        function startQuiz() {
+            const name = document.getElementById('studentName').value.trim();
+            const className = document.getElementById('studentClass').value.trim();
+
+            if (name && className) {
+                studentInfo.name = name;
+                studentInfo.class = className;
+                showStudentForm = false;
+                saveToLocalStorage();
+                render();
+            }
+        }
+
+        function handleAnswer(trialId, questionId, answer) {
+            selectedAnswers[`${trialId}-${questionId}`] = answer;
+            saveToLocalStorage();
+            render();
+        }
+
+        function checkAnswer(trialId, questionId, correctAnswer) {
+            const selected = selectedAnswers[`${trialId}-${questionId}`];
+            if (!selected) return null;
+            return selected === correctAnswer;
+        }
+
+        function getTrialScore(trial) {
+            let correct = 0;
+            let total = trial.questions.length;
+            trial.questions.forEach(q => {
+                if (checkAnswer(trial.id, q.id, q.correct) === true) correct++;
+            });
+            return { correct, total };
+        }
+
+        function getTotalScore() {
+            let correct = 0;
+            let total = 0;
+            trials.forEach(trial => {
+                const score = getTrialScore(trial);
+                correct += score.correct;
+                total += score.total;
+            });
+            return { correct, total };
+        }
+
+        function saveToLocalStorage() {
+            const data = {
+                studentInfo,
+                selectedAnswers,
+                timestamp: new Date().toISOString()
+            };
+            localStorage.setItem('chapter7Quiz', JSON.stringify(data));
+        }
+
+        function loadFromLocalStorage() {
+            const saved = localStorage.getItem('chapter7Quiz');
+            if (saved) {
+                const data = JSON.parse(saved);
+                studentInfo = data.studentInfo || studentInfo;
+                selectedAnswers = data.selectedAnswers || selectedAnswers;
+                if (studentInfo.name && studentInfo.class) {
+                    showStudentForm = false;
+                }
+            }
+        }
+
+        function submitQuiz() {
+            const totalScore = getTotalScore();
+            const results = {
+                student: studentInfo,
+                scores: trials.map(trial => ({
+                    trial: trial.name,
+                    score: getTrialScore(trial)
+                })),
+                totalScore: totalScore,
+                answers: selectedAnswers,
+                submittedAt: new Date().toISOString()
+            };
+
+            // Save to localStorage as backup
+            localStorage.setItem('chapter7QuizResults', JSON.stringify(results));
+
+            // Option 1: Download as JSON file
+            downloadResults(results);
+
+            // Option 2: Submit to server/form (if configured)
+            if (FORM_SUBMIT_URL) {
+                submitToServer(results);
+            }
+
+            submitted = true;
+            render();
+        }
+
+        function downloadResults(results) {
+            const dataStr = JSON.stringify(results, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${studentInfo.name.replace(/\s+/g, '_')}_Chapter7_Quiz.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        async function submitToServer(results) {
+            try {
+                const response = await fetch(FORM_SUBMIT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(results)
+                });
+
+                if (!response.ok) {
+                    console.error('Failed to submit to server');
+                }
+            } catch (error) {
+                console.error('Error submitting to server:', error);
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function render() {
+            const app = document.getElementById('app');
+
+            if (showStudentForm) {
+                app.innerHTML = `
+                    <div class="student-info-overlay">
+                        <div class="student-info-card">
+                            <h2>📚 Welcome to the Quiz!</h2>
+                            <p>Please enter your information to begin</p>
+                            <form onsubmit="event.preventDefault(); startQuiz();">
+                                <div class="form-group">
+                                    <label for="studentName">Your Name</label>
+                                    <input
+                                        type="text"
+                                        id="studentName"
+                                        placeholder="Enter your full name"
+                                        required
+                                        value="${escapeHtml(studentInfo.name)}"
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label for="studentClass">Class/Period</label>
+                                    <input
+                                        type="text"
+                                        id="studentClass"
+                                        placeholder="e.g., Period 3, Class 7A"
+                                        required
+                                        value="${escapeHtml(studentInfo.class)}"
+                                    >
+                                </div>
+                                <button type="submit" class="start-btn">
+                                    Start Quiz 🚀
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const currentTrial = trials[activeTab];
+            const totalScore = getTotalScore();
+            const allAnswered = Object.keys(selectedAnswers).length === trials.reduce((sum, t) => sum + t.questions.length, 0);
+
+            app.innerHTML = `
+                <div class="header">
+                    <h1>Chapter 7 Review Quiz</h1>
+                    <p>"My Dinner Goes Up in Smoke" (Pages 93-106)</p>
+                </div>
+
+                <div class="tabs">
+                    ${trials.map(trial => {
+                        const score = getTrialScore(trial);
+                        return `
+                            <button
+                                onclick="activeTab = ${trial.id}; render()"
+                                class="tab ${activeTab === trial.id ? 'active' : ''}"
+                                style="border-bottom-color: ${activeTab === trial.id ? trial.color : 'transparent'}"
+                            >
+                                <span style="color: ${trial.color}">${trial.icon}</span>
+                                ${trial.name}
+                                ${score.correct > 0 ? `
+                                    <span class="tab-badge">
+                                        ${score.correct}/${score.total}
+                                    </span>
+                                ` : ''}
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+
+                <div class="content">
+                    <div class="container">
+                        <div class="student-info-banner">
+                            <div class="student-info-text">
+                                <p><strong>Student:</strong> ${escapeHtml(studentInfo.name)}</p>
+                                <p><strong>Class:</strong> ${escapeHtml(studentInfo.class)}</p>
+                            </div>
+                            <button
+                                onclick="submitQuiz()"
+                                class="submit-btn"
+                                ${!allAnswered || submitted ? 'disabled' : ''}
+                            >
+                                ${submitted ? '✓ Submitted' : '📤 Submit Quiz'}
+                            </button>
+                        </div>
+
+                        ${submitted ? `
+                            <div class="success-message">
+                                <h3>🎉 Quiz Submitted Successfully!</h3>
+                                <p>Your results have been downloaded. Thank you for completing the quiz!</p>
+                                <p style="margin-top: 0.5rem; font-size: 0.875rem;">
+                                    Final Score: <strong>${totalScore.correct}/${totalScore.total}</strong>
+                                </p>
+                            </div>
+                        ` : ''}
+
+                        <div class="trial-header">
+                            <div class="trial-icon" style="color: ${currentTrial.color}">
+                                ${currentTrial.icon}
+                            </div>
+                            <h2>${currentTrial.name}</h2>
+                            <p>${currentTrial.description}</p>
+                        </div>
+
+                        <div class="questions">
+                            ${currentTrial.questions.map(q => {
+                                const isCorrect = checkAnswer(currentTrial.id, q.id, q.correct);
+
+                                // For Fact or Opinion trial
+                                if (currentTrial.id === 2) {
+                                    return `
+                                        <div class="question-card">
+                                            <div class="question-header">
+                                                <p class="question-statement">"${escapeHtml(q.statement)}"</p>
+                                                ${isCorrect !== null ? `
+                                                    <span class="check-mark ${isCorrect ? 'correct' : 'incorrect'}">
+                                                        ${isCorrect ? '✓' : '✗'}
+                                                    </span>
+                                                ` : ''}
+                                            </div>
+                                            <div class="fact-opinion-btns">
+                                                <button
+                                                    onclick="handleAnswer(${currentTrial.id}, ${q.id}, 'Fact')"
+                                                    class="fact-btn ${
+                                                        selectedAnswers[`${currentTrial.id}-${q.id}`] === 'Fact'
+                                                            ? q.correct === 'Fact'
+                                                                ? 'selected-correct'
+                                                                : 'selected-incorrect'
+                                                            : ''
+                                                    }"
+                                                    ${submitted ? 'disabled' : ''}
+                                                >
+                                                    FACT
+                                                </button>
+                                                <button
+                                                    onclick="handleAnswer(${currentTrial.id}, ${q.id}, 'Opinion')"
+                                                    class="opinion-btn ${
+                                                        selectedAnswers[`${currentTrial.id}-${q.id}`] === 'Opinion'
+                                                            ? q.correct === 'Opinion'
+                                                                ? 'selected-correct'
+                                                                : 'selected-incorrect'
+                                                            : ''
+                                                    }"
+                                                    ${submitted ? 'disabled' : ''}
+                                                >
+                                                    OPINION
+                                                </button>
+                                            </div>
+                                            ${selectedAnswers[`${currentTrial.id}-${q.id}`] ? `
+                                                <p class="explanation">💡 ${escapeHtml(q.explanation)}</p>
+                                            ` : ''}
+                                        </div>
+                                    `;
+                                }
+
+                                // For all other trials (multiple choice)
+                                return `
+                                    <div class="question-card">
+                                        <div class="question-header">
+                                            <h3 class="question-text" style="color: ${currentTrial.color}">
+                                                ${escapeHtml(q.word || q.question)}
+                                            </h3>
+                                            ${isCorrect !== null ? `
+                                                <span class="check-mark ${isCorrect ? 'correct' : 'incorrect'}">
+                                                    ${isCorrect ? '✓' : '✗'}
+                                                </span>
+                                            ` : ''}
+                                        </div>
+                                        <div class="options-grid">
+                                            ${q.options.map(option => `
+                                                <button
+                                                    onclick="handleAnswer(${currentTrial.id}, ${q.id}, '${escapeHtml(option).replace(/'/g, "\\'")}')"
+                                                    class="option-btn ${
+                                                        selectedAnswers[`${currentTrial.id}-${q.id}`] === option
+                                                            ? option === q.correct
+                                                                ? 'selected-correct'
+                                                                : 'selected-incorrect'
+                                                            : ''
+                                                    }"
+                                                    ${submitted ? 'disabled' : ''}
+                                                >
+                                                    ${escapeHtml(option)}
+                                                </button>
+                                            `).join('')}
+                                        </div>
+                                        ${isCorrect && q.page ? `
+                                            <div class="page-reference">
+                                                <p>📖 Found on: ${q.page}</p>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <div class="score-card">
+                            <h3>📊 Your Progress</h3>
+                            <div class="score-grid">
+                                ${trials.map(trial => {
+                                    const score = getTrialScore(trial);
+                                    return `
+                                        <div class="score-item">
+                                            <div class="score-item-icon" style="color: ${trial.color}">${trial.icon}</div>
+                                            <p>${trial.name}</p>
+                                            <p class="score-item-value">${score.correct}/${score.total}</p>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                            <div class="total-score">
+                                <p>
+                                    Total: <span>${totalScore.correct}</span>/${totalScore.total}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Load saved data on page load
+        loadFromLocalStorage();
+        render();
+    </script>
+</body>
+</html>
